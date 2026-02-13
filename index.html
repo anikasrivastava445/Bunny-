@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bunny ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  overflow:hidden;
+  background: linear-gradient(135deg,#ff4e8a,#ff1e56,#ff8fab);
+  color:white;
+}
+
+/* Sections */
+.section{
+  height:100vh;
+  width:100vw;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:30px;
+  position:absolute;
+  transition:1s;
+}
+
+.hidden{
+  transform:translateX(100%);
+}
+
+h1{
+  font-size:26px;
+}
+
+button{
+  margin-top:25px;
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  background:white;
+  color:#ff1e56;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* Envelope */
+.envelope{
+  width:250px;
+  height:150px;
+  background:white;
+  position:relative;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.envelope::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#ff1e56;
+  clip-path:polygon(0 0,50% 50%,100% 0);
+  transition:1s;
+}
+
+.open::before{
+  transform:rotateX(180deg);
+  transform-origin:top;
+}
+
+/* Typewriter */
+.typewriter{
+  font-size:18px;
+  line-height:1.8;
+  white-space:pre-line;
+  max-width:90%;
+  text-align:center;
+}
+
+.cursor{
+  display:inline-block;
+  width:2px;
+  background:white;
+  animation:blink 0.8s infinite;
+}
+
+@keyframes blink{
+  0%{opacity:1;}
+  50%{opacity:0;}
+  100%{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Page 1 -->
+<div class="section" id="page1">
+  <h1>Hey Bunny… 💕<br>Tap below to begin something special</h1>
+  <button onclick="nextPage(1)">Start</button>
+</div>
+
+<!-- Page 2 -->
+<div class="section hidden" id="page2">
+  <h1>Will you be my Valentine? 😏💖</h1>
+  <button onclick="nextPage(2)">Yes 💋</button>
+  <button id="noBtn">No 🙈</button>
+</div>
+
+<!-- Page 3 -->
+<div class="section hidden" id="page3">
+  <h1>Tap the envelope, Bunny 💌</h1>
+  <div class="envelope" onclick="openEnvelope()"></div>
+</div>
+
+<!-- Page 4 -->
+<div class="section hidden" id="page4">
+  <div class="typewriter" id="text"></div>
+</div>
+
+<script>
+function nextPage(page){
+  document.getElementById("page"+page).classList.add("hidden");
+  document.getElementById("page"+(page+1)).classList.remove("hidden");
+}
+
+function openEnvelope(){
+  document.querySelector(".envelope").classList.add("open");
+  setTimeout(()=>{
+    nextPage(3);
+    startTyping();
+  },1000);
+}
+
+/* Running No Button */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("touchstart",moveButton);
+noBtn.addEventListener("mouseover",moveButton);
+
+function moveButton(){
+  const x=Math.random()*200-100;
+  const y=Math.random()*200-100;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+/* Typewriter Effect */
+const message = `Heyyy love, Happy Valentine’s Day! This is just for you, babyyy.
+
+I actually did some coding for this — which I honestly don’t even know properly — but I still wanted to create something special for my special person.
+
+I love you sooo much, baby. I just want you to know that you are incredibly special, so handsome, so cute, and absolutely perfect in every possible way.
+
+You are literally my everything. The way you make me feel, the way you exist in my world — it’s just different.
+
+And now that you chose to be my Valentine… it honestly feels like I’m proposing to you all over again. And it feels so, so good.
+
+So yes… I love you more than words can ever explain. 💖`;
+
+let i = 0;
+function startTyping(){
+  const textElement = document.getElementById("text");
+  const speed = 40;
+
+  function type(){
+    if(i < message.length){
+      textElement.innerHTML += message.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    }
+  }
+
+  type();
+}
+</script>
+
+</body>
+</html>
